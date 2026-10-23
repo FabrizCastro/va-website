@@ -144,6 +144,133 @@ body {
   animation-duration: 11s;
 }
 
+.compact-process.is-visible .process-step-icon {
+  animation: accountingStep .6s ease both;
+}
+.compact-process.is-visible .process-short-line {
+  transform-origin: left;
+  animation: accountingTraceHorizontal .6s ease both;
+}
+@keyframes accountingTraceHorizontal {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.hero-heading {
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .hero-heading { font-size: clamp(2.2rem, 3.4vw, 3rem); }
+}
+
+@media (max-width: 359px) {
+  .accounting-flow .flow-step { padding-left: 30px; }
+  .accounting-flow .flow-dark-card,
+  .accounting-flow .flow-success,
+  .accounting-flow .flow-receipt { padding: 12px; }
+  .accounting-flow .flow-success { gap: 10px; }
+  .accounting-flow .flow-success-check { width: 32px; height: 32px; }
+  .accounting-flow .flow-success .font-heading { font-size: 1.25rem; }
+}
+
+.accounting-flow {
+  --flow-gold: #d9c49a;
+  --flow-line: rgba(217, 196, 154, .28);
+}
+
+.flow-timeline::before,
+.flow-timeline::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 22px;
+  bottom: 55px;
+  width: 1px;
+  background: var(--flow-line);
+}
+
+.flow-timeline::after {
+  background: var(--flow-gold);
+  transform-origin: top;
+  animation: accountingTrace 5.6s .3s ease-in-out both;
+}
+
+.flow-number {
+  position: absolute;
+  top: 21px;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--flow-line);
+  border-radius: 50%;
+  background: #102342;
+  color: var(--flow-gold);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.flow-dark-card {
+  background: linear-gradient(110deg, #132a4a, #10223d);
+  border: 1px solid rgba(217, 196, 154, .2);
+  box-shadow: 0 12px 30px -20px rgba(0, 0, 0, .6);
+}
+
+.flow-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(217, 196, 154, .09);
+  color: var(--flow-gold);
+}
+
+.flow-step {
+  animation: accountingStep .65s cubic-bezier(.2, .7, .2, 1) both;
+}
+.flow-step-one { animation-delay: .15s; }
+.flow-step-two { animation-delay: 1.8s; }
+.flow-step-three { animation-delay: 3.4s; }
+.flow-step-four { animation-delay: 5.1s; }
+.flow-number-final { color: #a6e5c8; border-color: #6cc6a0; }
+.flow-success-check { animation: accountingCheck .5s 5.5s ease-out both; }
+.accounting-flow[data-started="false"] .flow-step,
+.accounting-flow[data-started="false"] .flow-timeline::after,
+.accounting-flow[data-started="false"] .flow-success-check {
+  animation-play-state: paused;
+}
+
+@keyframes accountingStep {
+  from { opacity: .22; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes accountingTrace {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes accountingCheck {
+  from { transform: scale(.65); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accounting-flow *, .accounting-flow *::before, .accounting-flow *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .flow-replay { display: none; }
+}
+
 .finance-visual {
   perspective: 1200px;
   animation: visualFloat 7s ease-in-out infinite;
@@ -538,6 +665,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .compact-process .process-step-icon,
+  .compact-process .process-short-line { animation: none !important; }
   *,
   *::before,
   *::after {

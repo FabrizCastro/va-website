@@ -1,74 +1,89 @@
-import {
-  BadgeCheck,
-  Building2,
-  FileCheck2,
-  Landmark,
-  WalletCards,
-} from "lucide-react";
+"use client";
 
-const movements = [
-  { label: "Ventas", value: "Conciliado", Icon: WalletCards },
-  { label: "Bancos", value: "Validado", Icon: Landmark },
-  { label: "SUNAT", value: "Sin alertas", Icon: FileCheck2 },
-];
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { ArrowDown, Check, CheckCheck, FileText, Landmark, RotateCcw, ShieldCheck } from "lucide-react";
 
 export default function FinancialControlVisual() {
+  const [replay, setReplay] = useState(0);
+  const [started, setStarted] = useState(false);
+  const flowRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setStarted(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.2 });
+    if (flowRef.current) observer.observe(flowRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="finance-visual relative mx-auto max-w-[34rem]" aria-label="Flujo visual del control contable mensual">
-      <div className="finance-orbit finance-orbit-one" aria-hidden="true" />
-      <div className="finance-orbit finance-orbit-two" aria-hidden="true" />
-      <div className="relative overflow-hidden border border-white/15 bg-[#071a3f]/85 p-5 shadow-[0_40px_100px_-40px_rgba(0,0,0,.75)] backdrop-blur-xl sm:p-6">
-        <div className="flex items-center justify-between border-b border-white/10 pb-5">
-          <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#d9c49a]">Control del periodo</p>
-            <p className="mt-2 font-heading text-xl font-bold">Visión financiera consolidada</p>
-          </div>
-          <div className="flex h-11 w-11 items-center justify-center border border-white/15 bg-white/[0.06] text-[#d9c49a]">
-            <Building2 className="h-5 w-5" />
-          </div>
+    <div ref={flowRef} data-started={started} className="accounting-flow mx-auto max-w-[36rem]">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#e6d5b5]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#d9c49a]" />
+          Tu contabilidad, paso a paso
         </div>
-
-        <div className="mt-5 grid gap-4 sm:grid-cols-[1.15fr_.85fr]">
-          <div className="relative min-h-52 overflow-hidden border border-white/10 bg-white/[0.04] p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-blue-100/55">Evolución del cierre</span>
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> Actualizado</span>
-            </div>
-            <svg viewBox="0 0 360 150" className="mt-5 h-36 w-full overflow-visible" role="img" aria-label="Progreso creciente del cierre mensual">
-              <defs>
-                <linearGradient id="area-premium" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#d9c49a" stopOpacity=".34" />
-                  <stop offset="1" stopColor="#d9c49a" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              {[30, 70, 110].map((y) => <line key={y} x1="0" x2="360" y1={y} y2={y} stroke="rgba(255,255,255,.08)" />)}
-              <path d="M0 128 C45 126 55 103 92 105 S148 76 180 84 S230 48 266 58 S315 24 360 18 L360 150 L0 150Z" fill="url(#area-premium)" />
-              <path className="flow-chart-line" d="M0 128 C45 126 55 103 92 105 S148 76 180 84 S230 48 266 58 S315 24 360 18" fill="none" stroke="#d9c49a" strokeWidth="3" strokeLinecap="round" />
-              <circle className="flow-chart-pulse" cx="360" cy="18" r="5" fill="#d9c49a" />
-            </svg>
-          </div>
-
-          <div className="grid gap-2">
-            {movements.map(({ label, value, Icon }, index) => (
-              <div key={label} className="flow-status-card flex items-center gap-3 border border-white/10 bg-white/[0.05] p-3" style={{ animationDelay: `${index * 180}ms` }}>
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-white/[0.07] text-[#d9c49a]"><Icon className="h-4 w-4" /></div>
-                <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-wider text-blue-100/50">{label}</p>
-                  <p className="mt-1 truncate text-xs font-bold text-white">{value}</p>
-                </div>
-                <BadgeCheck className="ml-auto h-4 w-4 shrink-0 text-emerald-300" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-blue-100/55">
-          <span>Documentos</span><span className="h-px flex-1 bg-white/10 mx-3" /><span>Validación</span><span className="h-px flex-1 bg-white/10 mx-3" /><span className="text-[#d9c49a]">Decisión</span>
-        </div>
+        <button type="button" onClick={() => setReplay((value) => value + 1)} className="flow-replay inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-xs text-blue-50 transition hover:bg-white/10" aria-label="Repetir animación del flujo contable">
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Repetir
+        </button>
       </div>
-      <div className="absolute -bottom-6 -left-5 hidden border border-white/15 bg-white/95 p-4 text-brand-primary shadow-2xl sm:block">
-        <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-500">Próximo hito</p>
-        <p className="mt-1 text-sm font-extrabold">Reporte gerencial</p>
+
+      <div key={replay} className="flow-sequence relative">
+        <ol className="flow-timeline relative space-y-4" aria-label="Ejemplo ilustrativo de nuestro proceso contable">
+          <li className="flow-step flow-step-one relative pl-9 sm:pl-12">
+            <span className="flow-number">01</span>
+            <div className="flow-receipt rounded-xl bg-[#fcfaf5] p-4 text-[#172c4b] shadow-xl sm:p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#eee7d8] text-[#806027]"><FileText className="h-5 w-5" aria-hidden="true" /></span>
+                  <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-[.12em] text-[#6b5a3d]">Comprobante electrónico</p><p className="mt-1 text-sm font-bold">Factura de venta</p></div>
+                </div>
+                <span className="rounded border border-[#d5cbb6] px-2 py-1 text-[10px] font-semibold tracking-wider">XML</span>
+              </div>
+              <div className="my-4 border-t border-dashed border-[#d5cbb6]" />
+              <dl className="space-y-2 text-xs">
+                <div className="flex flex-wrap justify-between gap-x-3 gap-y-1"><dt className="text-slate-600">Registro de ventas</dt><dd className="font-semibold text-[#267052]">Verificado</dd></div>
+                <div className="flex flex-wrap justify-between gap-x-3 gap-y-1"><dt className="text-slate-600">Sustento tributario</dt><dd className="font-semibold text-[#267052]">Conforme</dd></div>
+              </dl>
+              <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#267052]"><CheckCheck className="h-4 w-4" aria-hidden="true" /> Compras y ventas registradas</p>
+            </div>
+          </li>
+
+          <li className="flow-step flow-step-two relative pl-9 sm:pl-12">
+            <span className="flow-number">02</span>
+            <div className="flow-dark-card flex flex-wrap items-center justify-between gap-3 rounded-xl p-4 sm:p-5">
+              <div className="flex items-center gap-3"><span className="flow-icon"><Landmark className="h-5 w-5" aria-hidden="true" /></span><div><p className="text-sm font-bold text-white">Conciliación bancaria</p><p className="mt-1 text-xs text-[#bdc9dc]">Cada movimiento, en su cuenta.</p></div></div>
+              <div className="flex flex-wrap gap-1.5 sm:pl-0" aria-label="Bancos: BCP, BBVA e Interbank">
+                {['BCP', 'BBVA', 'Interbank'].map((bank) => <span key={bank} className="inline-flex items-center gap-1 rounded border border-white/15 bg-white/[.06] px-2 py-1.5 text-[10px] font-bold text-blue-50"><Landmark className="h-3 w-3 text-[#d9c49a]" aria-hidden="true" />{bank}</span>)}
+              </div>
+            </div>
+          </li>
+
+          <li className="flow-step flow-step-three relative pl-9 sm:pl-12">
+            <span className="flow-number">03</span>
+            <div className="flow-dark-card flex items-center gap-3 rounded-xl p-4 sm:p-5">
+              <div className="flex h-12 w-[88px] shrink-0 items-center justify-center rounded-lg bg-white px-2"><Image src="/assets/institutions/sunat.png" alt="SUNAT" width={200} height={70} className="h-auto w-full" /></div>
+              <div className="min-w-0"><p className="text-sm font-bold text-white">Validación tributaria</p><p className="mt-1 text-xs leading-5 text-[#bdc9dc]">SIRE · IGV · Renta mensual</p></div>
+              <ShieldCheck className="ml-auto h-5 w-5 shrink-0 text-[#d9c49a]" aria-hidden="true" />
+            </div>
+          </li>
+
+          <li className="flow-step flow-step-four relative pl-9 sm:pl-12">
+            <span className="flow-number flow-number-final"><Check className="h-3.5 w-3.5" aria-hidden="true" /></span>
+            <div className="flow-success flex items-center gap-4 rounded-xl border border-[#6cc6a0]/40 bg-[#102e32] p-4 sm:p-5">
+              <span className="flow-success-check flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#a6e5c8] text-[#124331]"><CheckCheck className="h-6 w-6" aria-hidden="true" /></span>
+              <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#a6e5c8]">Cierre contable completado</p><p className="mt-1 font-heading text-2xl font-bold text-white">Éxito. Todo en orden.</p><p className="mt-1 text-xs text-[#c1dcd1]">Información clara para decidir y crecer.</p></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 pl-9 text-[10px] font-medium text-[#bdc9dc] sm:pl-12">
+        <span className="inline-flex items-center gap-1.5"><ArrowDown className="h-3 w-3" aria-hidden="true" /> Del comprobante a la tranquilidad.</span>
+        <span>Flujo ilustrativo</span>
       </div>
     </div>
   );

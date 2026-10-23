@@ -24,7 +24,7 @@ services:
     container_name: va-backend
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8010:8000"
     volumes:
       - va_uploads_data:/app/uploads
     extra_hosts:

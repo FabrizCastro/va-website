@@ -1,81 +1,15 @@
 import { Quote } from "lucide-react";
 
-const testimonials = [
-  {
-    quote:
-      "Con V&A logramos ordenar nuestros procesos y tener una lectura mucho más clara de la operación. Hoy tomamos decisiones con información más confiable y oportuna.",
-    name: "Fabrizzio",
-    role: "GSITel Services",
-    initials: "FA",
-  },
-  {
-    quote:
-      "Acompañamos a cada empresa con orden, criterio y cercanía. El impacto aparece cuando el cliente empieza a sentirse tranquilo con su información.",
-    name: "Karen",
-    role: "Equipo V&A Profesionales",
-    initials: "KA",
-  },
-  {
-    quote:
-      "El valor está en combinar criterio humano con herramientas digitales. Eso nos permite prevenir errores y dar una experiencia más sólida.",
-    name: "Krisstal",
-    role: "Equipo V&A Profesionales",
-    initials: "KR",
-  },
-];
-
 export default function TestimonialsSection() {
   return (
-    <section className="accounting-section relative overflow-hidden bg-white py-24">
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="mx-auto max-w-3xl text-center" data-reveal>
-          <p className="text-sm font-bold uppercase tracking-[0.28em] text-brand-primary/70">
-            Confianza
-          </p>
-          <h2 className="mt-4 font-heading text-4xl font-extrabold leading-[1.08] text-slate-900 sm:text-5xl">
-            Clientes y equipo alineados por información más clara
-          </h2>
-        </div>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {testimonials.map((testimonial, index) => (
-            <article
-              key={testimonial.name}
-              className={`border bg-white p-7 shadow-[0_18px_50px_-32px_rgba(15,23,42,0.28)] ${
-                index === 0
-                  ? "border-brand-secondary/28"
-                  : "border-brand-primary/16"
-              }`}
-              data-reveal
-              data-reveal-delay={String(index + 1)}
-            >
-              <div className="mb-6 flex items-center justify-between gap-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-secondary">
-                  {index === 0 ? "Experiencia de cliente" : "Criterio profesional"}
-                </p>
-                <Quote className="h-8 w-8 text-brand-primary/18" />
-              </div>
-
-              <p className="text-base italic leading-8 text-slate-700">
-                "{testimonial.quote}"
-              </p>
-
-              <div className="mt-7 flex items-center gap-4 border-t border-slate-200/80 pt-5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-primary text-sm font-extrabold text-white">
-                  {testimonial.initials}
-                </div>
-                <div>
-                  <p className="font-bold text-slate-900">
-                    {testimonial.name}
-                  </p>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
-                    {testimonial.role}
-                  </p>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+    <section id="testimonios" aria-labelledby="testimonials-title" className="bg-[#f4f0e7] py-16 sm:py-20">
+      <div className="mx-auto grid max-w-7xl gap-9 px-4 sm:px-6 lg:grid-cols-[.7fr_1.3fr] lg:items-center">
+        <div data-reveal><p className="section-kicker">Testimonios de clientes</p><h2 id="testimonials-title" className="mt-4 font-heading text-3xl font-bold leading-tight text-brand-primary sm:text-4xl">La confianza<br /><span className="italic text-[#8a6729]">tiene voz propia.</span></h2><p className="mt-5 text-sm leading-7 text-slate-600">La experiencia de quienes nos confían sus cuentas.</p></div>
+        <figure className="relative overflow-hidden rounded-xl border border-[#173766] bg-[#071a3f] p-6 text-white shadow-[0_20px_60px_-40px_#071a3f] sm:p-10" data-reveal>
+          <Quote className="h-10 w-10 text-[#d9c49a]" aria-hidden="true" />
+          <blockquote className="mt-5 font-heading text-xl leading-8 sm:text-2xl sm:leading-10">“Con V&amp;A logramos ordenar nuestros procesos y tener una lectura mucho más clara de la operación. Hoy tomamos decisiones con información más confiable y oportuna.”</blockquote>
+          <figcaption className="mt-7 flex items-center gap-4 border-t border-white/15 pt-6"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#d9c49a]/40 bg-[#d9c49a]/10 font-heading text-xl text-[#d9c49a]" aria-hidden="true">F</span><div><p className="text-sm font-bold">Fabrizzio</p><p className="mt-1 text-xs text-[#bdc9dc]">GSITel Services</p></div></figcaption>
+        </figure>
       </div>
     </section>
   );

@@ -9,7 +9,7 @@ const whatsappUrl = `https://wa.me/${siteConfig.phone.replace(/\D/g, "")}?text=$
 
 export default function FloatingContact() {
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-[max(.75rem,env(safe-area-inset-bottom))] right-3 z-40 flex flex-col gap-2 sm:bottom-6 sm:right-6">
       <a
         href={whatsappUrl}
         target="_blank"
@@ -20,7 +20,7 @@ export default function FloatingContact() {
         <MessageCircle className="h-5 w-5" />
         <span className="ml-2 hidden text-sm font-bold sm:inline">WhatsApp</span>
       </a>
-      <div className="flex gap-2 self-end">
+      <div className="hidden gap-2 self-end sm:flex">
         <a
           href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
           aria-label="Llamar a V&A Profesionales"

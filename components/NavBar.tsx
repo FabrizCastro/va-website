@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -21,7 +21,7 @@ export default function NavBar() {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 1024) {
+      if (window.innerWidth >= 1280) {
         setIsMenuOpen(false);
       }
     };
@@ -42,7 +42,15 @@ export default function NavBar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
-          <Link href="/" className="brand-logo-text" aria-label="V&A Profesionales">
+          <Link href="/" className="brand-logo-text" aria-label="V&A Profesionales" onClick={(event) => {
+            if (!isHomePage || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            closeMenu();
+            const url = new URL(window.location.href);
+            url.hash = "";
+            window.history.replaceState(window.history.state, "", url.toString());
+            window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+          }}>
             <span
               className="brand-logo-top"
               style={{ color: useLightHeaderText ? "#ffffff" : undefined }}
@@ -58,7 +66,7 @@ export default function NavBar() {
           </Link>
 
           <div
-            className={`hidden lg:flex space-x-8 text-sm font-medium ${
+            className={`hidden xl:flex space-x-6 text-sm font-medium ${
               useLightHeaderText ? "text-white" : "text-slate-700"
             }`}
           >
@@ -100,7 +108,7 @@ export default function NavBar() {
               aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
               aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen((current) => !current)}
-              className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
+              className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors xl:hidden ${
                 useLightHeaderText
                   ? "border-white/25 bg-white/10 text-white hover:bg-white/20"
                   : "border-slate-300/80 bg-white/75 text-slate-800 hover:bg-white"
@@ -120,7 +128,7 @@ export default function NavBar() {
         </div>
 
         {isMenuOpen && (
-          <div className="pb-5 lg:hidden">
+          <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto pb-5 xl:hidden">
             <div className="rounded-[1.5rem] border border-slate-200/80 bg-white/92 p-4 shadow-xl">
               <div className="flex flex-col gap-1 text-sm font-semibold text-brand-secondary">
                 <Link href="/#servicios" className="rounded-xl px-4 py-3 transition-colors hover:bg-slate-100 hover:text-brand-primary" onClick={closeMenu}>
