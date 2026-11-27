@@ -11,6 +11,11 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:${VA_WEBSITE_PORT:-3010}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
     networks:
       - websites-network
 
@@ -50,6 +55,11 @@ services:
       VA_API_URL: ${VA_API_URL:-http://localhost:8010}
     ports:
       - "127.0.0.1:${VA_FRONTEND_PORT:-3020}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
     depends_on:
       va-backend:
         condition: service_healthy
