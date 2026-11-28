@@ -14,20 +14,16 @@ El build usa `https://vaprofesionales.com` como URL pública. Puede pasar
 `NEXT_PUBLIC_SITE_URL` y `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` como
 argumentos de build cuando corresponda.
 
-## Desplegar las imágenes publicadas en la VM
+## Desplegar el sitio en la VM
 
-El [Compose](docker-compose.yml) usa las etiquetas `va-website` y
-`va-backend` de `fabrizziocastro/websites-containers`. Guarde las variables
-del backend en `../va-backend/.env` con permisos `600`. Para esta configuración
-basta ese archivo. Confirme que existe la red `websites-network` y respalde
-Postgres antes de migrar.
+Desde `/opt/websites/projects/va-website`, confirme que exista la red
+`websites-network` y ejecute:
 
 ```bash
-docker compose --profile backend pull va-website va-backend
-docker compose --profile backend run --rm --no-deps va-backend alembic upgrade head
-docker compose --profile backend up -d --no-build --wait va-website va-backend
-curl -fsS http://127.0.0.1:8011/health
+docker compose pull
+docker compose up -d --no-build --wait
+curl -fsS http://127.0.0.1:3010/ -o /dev/null
 ```
 
-El sitio escucha en el puerto `3010` y la API en el `8011`, ambos en
-loopback para el proxy HTTPS. El portal contable se publica en Firebase Hosting.
+El sitio escucha en `127.0.0.1:3010` para el proxy HTTPS. La API se
+despliega desde su propio repositorio y el portal contable desde Firebase Hosting.
