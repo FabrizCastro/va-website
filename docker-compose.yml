@@ -21,6 +21,7 @@ services:
 
   va-backend:
     profiles: ["backend"]
+    image: fabrizziocastro/websites-containers:va-backend
     build:
       context: ../va-backend
       dockerfile: Dockerfile
