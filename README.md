@@ -17,9 +17,18 @@ argumentos de build cuando corresponda.
 ## Desplegar las imágenes publicadas en la VM
 
 El [Compose](docker-compose.yml) usa las etiquetas `va-website` y
-`va-backend` de `fabrizziocastro/websites-containers`. Configure el
-`.env` privado en `../va-backend/.env`, confirme que existe la red
-`websites-network` y respalde Postgres antes de migrar.
+`va-backend` de `fabrizziocastro/websites-containers`. Para desplegar
+desde el registro, guarde el entorno privado del backend fuera de los
+repositorios. En el `.env` local de `va-website`, indique la ruta real:
+
+```dotenv
+VA_BACKEND_ENV_FILE=/root/va-backend.env
+```
+
+El archivo indicado debe contener las variables del backend y tener
+permisos `600`. Por defecto, Compose usa `../va-backend/.env` para el
+desarrollo local. Confirme que existe la red `websites-network` y respalde
+Postgres antes de migrar.
 
 ```bash
 docker compose --profile backend pull va-website va-backend

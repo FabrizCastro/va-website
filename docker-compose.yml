@@ -26,7 +26,7 @@ services:
       context: ../va-backend
       dockerfile: Dockerfile
     env_file:
-      - ../va-backend/.env
+      - "${VA_BACKEND_ENV_FILE:-../va-backend/.env}"
     container_name: va-backend
     init: true
     restart: unless-stopped
